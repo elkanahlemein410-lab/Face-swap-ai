@@ -1,6 +1,20 @@
-#!/usr/bin/env python3
+def run() -> None:
+    parse_args()
 
-from modules import core
+    if not pre_check():
+        return
 
-if __name__ == '__main__':
-    core.run()
+    for frame_processor in get_frame_processors_modules(
+        modules.globals.frame_processors
+    ):
+        if not frame_processor.pre_check():
+            return
+
+    limit_resources()
+
+    if modules.globals.headless:
+        start()
+    else:
+        import modules.ui as ui
+        window = ui.init(start, destroy)
+        window.mainloop()
